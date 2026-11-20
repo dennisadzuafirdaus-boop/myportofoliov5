@@ -18,74 +18,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "sistem-pakar-ibu-hamil",
-    title: "Sistem Pakar Diagnosis Ibu Hamil",
-    category: "Dekstop Aplication",
-    year: "2025",
-
-    shortDescription:
-      "A web-based expert system designed to help identify possible pregnancy-related conditions using the Forward Chaining method.",
-
-    description:
-      "This project is a web-based expert system designed to assist users in identifying possible health conditions during pregnancy. The system applies the Forward Chaining method to process symptoms and generate diagnostic results based on predefined rules.",
-
-    contribution:
-      "I was responsible for designing the system, developing the user interface, implementing the Forward Chaining logic, designing the database, and integrating the application with MySQL.",
-
-    images: ["/images/project/appsistempakar.webp"],
-
-    technologies: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
-
-    features: [
-      "Expert system diagnosis",
-      "Forward Chaining",
-      "Symptom management",
-      "Disease management",
-      "Diagnosis results",
-      "Admin dashboard",
-      "MySQL database",
-    ],
-  },
-
-  {
-    id: "ecommerce",
-    title: "E-Commerce Website",
-    category: "E-Commerce",
-    year: "2026",
-
-    shortDescription:
-      "A modern e-commerce website with product management, shopping cart, and online transaction features.",
-
-    description:
-      "An e-commerce application designed to provide users with an easy way to browse products, manage shopping carts, and complete transactions online.",
-
-    contribution:
-      "I developed the frontend and backend functionality, designed the database structure, implemented product management, and developed the shopping and transaction flow.",
-
-    images: ["/images/project/ecommers.webp"],
-
-    technologies: [
-      "Laravel",
-      "PHP",
-      "MySQL",
-      "Blade",
-      "Tailwind CSS",
-      "JavaScript",
-    ],
-
-    features: [
-      "Product catalog",
-      "Product detail",
-      "Shopping cart",
-      "Checkout",
-      "Authentication",
-      "Admin dashboard",
-      "Product management",
-      "Transaction management",
-    ],
-  },
-
-  {
     id: "Daseo — Admin Dashboard",
     title: "Daseo — Admin Dashboard",
     category: "Dashboard Admin",
@@ -156,6 +88,117 @@ export const projects: Project[] = [
       "Realtime Payment Gateway Integration",
     ],
     demo: "https://www.daseoofficial.web.id/",
+  },
+
+  {
+    id: "Landing Page",
+    title: "Event - Acara",
+    category: "E-Commerce",
+    year: "2026",
+
+    shortDescription:
+      "A full-stack event ticketing platform built with the MERN stack — featuring event discovery, secure ticket checkout with payment gateway integration, QR-based e-tickets, and dedicated dashboards for managers and admins.",
+
+    description:
+      "Event Acara is an event ticketing platform that lets people discover events, buy tickets online, and get their e-ticket in minutes. The landing page is designed to be modern and conversion-focused, guiding visitors from browsing events to completing a purchase with as few steps as possible. Behind the storefront, the platform runs on a multi-role system: members buy and manage their tickets, managers create and run their events, and admins oversee users, transactions, and the platform as a whole. The application is built with React.js on the frontend, communicating with a RESTful API powered by Node.js and Express.js, with MongoDB as the database. Role-based access control keeps each dashboard and its data separated and secure.",
+
+    contribution:
+      "I built the entire application end to end: designed the MongoDB database schema, developed the REST API with Node.js and Express.js, implemented authentication and role-based access control, built the ticketing, order, and payment flow, and developed the React frontend including the landing page, member area, and the manager and admin dashboards.",
+
+    images: ["/images/project/EventAcara-LandingPage.png"],
+
+    technologies: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "JWT Authentication",
+      "Payment Gateway",
+    ],
+
+    features: [
+      "Landing page with hero section and featured events",
+      "Event listing with category filtering and search",
+      "Event detail with ticket types, pricing, and quota",
+      "Checkout and order summary for ticket purchase",
+      "Payment gateway integration with automatic payment status updates",
+      "E-ticket with QR code for event check-in",
+      "Member area with ticket and order history",
+      "Manager dashboard for event, ticket, and attendee management",
+      "Admin dashboard for user, event, and transaction management",
+      "Role-based access control (member, manager, admin)",
+    ],
+
+    demo: "https://front-end-acara-delta-rouge.vercel.app/",
+  },
+
+  {
+    id: "sistem-pakar-ibu-hamil",
+    title: "Sistem Pakar Diagnosis Ibu Hamil",
+    category: "Dekstop Aplication",
+    year: "2025",
+
+    shortDescription:
+      "A web-based expert system designed to help identify possible pregnancy-related conditions using the Forward Chaining method.",
+
+    description:
+      "This project is a web-based expert system designed to assist users in identifying possible health conditions during pregnancy. The system applies the Forward Chaining method to process symptoms and generate diagnostic results based on predefined rules.",
+
+    contribution:
+      "I was responsible for designing the system, developing the user interface, implementing the Forward Chaining logic, designing the database, and integrating the application with MySQL.",
+
+    images: ["/images/project/appsistempakar.webp"],
+
+    technologies: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
+
+    features: [
+      "Expert system diagnosis",
+      "Forward Chaining",
+      "Symptom management",
+      "Disease management",
+      "Diagnosis results",
+      "Admin dashboard",
+      "MySQL database",
+    ],
+  },
+
+  {
+    id: "ecommerce",
+    title: "E-Commerce Website",
+    category: "E-Commerce",
+    year: "2026",
+
+    shortDescription:
+      "A modern e-commerce website with product management, shopping cart, and online transaction features.",
+
+    description:
+      "An e-commerce application designed to provide users with an easy way to browse products, manage shopping carts, and complete transactions online.",
+
+    contribution:
+      "I developed the frontend and backend functionality, designed the database structure, implemented product management, and developed the shopping and transaction flow.",
+
+    images: ["/images/project/ecommers.webp"],
+
+    technologies: [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Blade",
+      "Tailwind CSS",
+      "JavaScript",
+    ],
+
+    features: [
+      "Product catalog",
+      "Product detail",
+      "Shopping cart",
+      "Checkout",
+      "Authentication",
+      "Admin dashboard",
+      "Product management",
+      "Transaction management",
+    ],
   },
 
   {
