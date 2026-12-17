@@ -138,7 +138,7 @@ const ExperienceModal: React.FC<ExperienceModalProps> = ({
                       key={index}
                       className="flex gap-3 leading-6 text-neutral-400"
                     >
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-blue-400 to-violet-500" />
+                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#8FD0A8]" />
 
                       <span>{item}</span>
                     </li>

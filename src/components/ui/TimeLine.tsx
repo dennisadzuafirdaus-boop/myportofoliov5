@@ -14,7 +14,7 @@ const Timeline: React.FC<TimelineProps> = ({ data }) => {
   return (
     <div className="relative mx-auto w-full max-w-6xl">
       {/* Garis tengah */}
-      <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-blue-500/0 via-blue-500/50 to-violet-500/0 md:block" />
+      <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-[#8FD0A8]/30 md:block" />
 
       <div className="space-y-12 md:space-y-20">
         {data.map((item, index) => {

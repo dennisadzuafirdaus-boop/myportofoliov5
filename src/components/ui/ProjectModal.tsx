@@ -124,7 +124,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                   key={feature}
                   className="flex gap-3 text-sm leading-6 text-neutral-400"
                 >
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-blue-400 to-violet-500" />
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#8FD0A8]" />
 
                   <span>{feature}</span>
                 </li>

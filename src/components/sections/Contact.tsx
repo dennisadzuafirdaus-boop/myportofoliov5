@@ -18,7 +18,7 @@ const Contact: React.FC = () => {
 
       <div className="pointer-events-none absolute inset-0 -z-10">
         <Particles
-          particleColors={["#ffffff", "#60a5fa", "#8b5cf6"]}
+          particleColors={["#8FD0A8", "#4F8A6A", "#ecefec"]}
           particleCount={450}
           particleSpread={18}
           speed={0.16}
@@ -33,7 +33,7 @@ const Contact: React.FC = () => {
       {/* DARK OVERLAY */}
       {/* ================================================= */}
 
-      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.15)_0%,rgba(0,0,0,0.8)_70%,#000_100%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-[5] bg-black/40" />
 
       {/* ================================================= */}
       {/* BLUE / VIOLET GLOW */}
@@ -73,22 +73,20 @@ const Contact: React.FC = () => {
           {/* Label */}
 
           <div className="mb-5 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-blue-400" />
+            <span className="h-px w-8 bg-[#8FD0A8]" />
 
             <p className="text-xs font-medium uppercase tracking-[0.4em] text-blue-400 sm:text-sm">
               Get In Touch
             </p>
 
-            <span className="h-px w-8 bg-gradient-to-l from-transparent to-blue-400" />
+            <span className="h-px w-8 bg-[#8FD0A8]" />
           </div>
 
           {/* Heading */}
 
-         <h2 className="text-4xl font-black leading-[0.95] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+          <h2 className="text-4xl font-black leading-[0.95] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
             <br />
-            <span className="bg-gradient-to-r from-blue-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
-              Something
-            </span>{" "}
+            <span className="text-[#8FD0A8]">Something</span>{" "}
             <span className="text-white">Extraordinary.</span>
           </h2>
 
@@ -144,7 +142,7 @@ const Contact: React.FC = () => {
                 <div className="relative flex h-11 w-11 items-center justify-center rounded-full border border-emerald-400/20 bg-emerald-500/5">
                   <span className="absolute h-3 w-3 animate-ping rounded-full bg-emerald-400/40" />
 
-                  <span className="relative h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]" />
+                  <span className="relative h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(143,208,168,0.8)]" />
                 </div>
 
                 <div>
@@ -179,9 +177,7 @@ const Contact: React.FC = () => {
                 <h3 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">
                   Have something
                   <br />
-                  <span className="bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent">
-                    in mind?
-                  </span>
+                  <span className="text-[#8FD0A8]">in mind?</span>
                 </h3>
 
                 <p className="mt-5 max-w-md text-sm leading-7 text-neutral-500">
@@ -241,10 +237,6 @@ const Contact: React.FC = () => {
                 </span>
 
                 <span className="h-1 w-1 rounded-full bg-blue-400" />
-
-                <span className="text-xs uppercase tracking-[0.25em] text-neutral-700">
-                  Fullstack Developer
-                </span>
               </div>
             </div>
           </div>
@@ -270,11 +262,10 @@ const Contact: React.FC = () => {
           }}
           className="mt-16 text-center"
         >
-          <div className="mx-auto mb-6 h-px w-20 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+          <div className="mx-auto mb-6 h-px w-20 bg-[#8FD0A8]" />
 
           <p className="text-xs text-neutral-700">
-            © 2026 Dennis Adzua Firdaus. Built with React, Tailwind CSS & lots
-            of caffeine.
+            © 2026 Dennis Adzua Firdaus.
           </p>
         </motion.div>
       </div>

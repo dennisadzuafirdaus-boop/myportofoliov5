@@ -1,25 +1,23 @@
 "use client";
 
-import RotatingText from "../ui/RotatingText";
 import Particles from "../ui/Particles";
 import AnimatedContent from "../ui/AnimatedContent";
 import SplitText from "../ui/SplitText";
 import BlurText from "../ui/BlurText";
 import FadeContent from "../ui/FadeContent";
+import RotatingText from "../ui/RotatingText";
 
 export default function Hero() {
-  const handleAnimationComplete = () => {
-    console.log("All letters have animated!");
-  };
+  const handleAnimationComplete = () => {};
+
   return (
-    <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black text-white">
-      {/* PARTICLES */}
-      <div className="absolute inset-0 z-0">
+    <section className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#121513] text-[#ecefec]">
+      <div className="absolute inset-0 z-0 opacity-70">
         <Particles
-          particleColors={["#ffffff"]}
-          particleCount={200}
-          particleSpread={10}
-          speed={0.1}
+          particleColors={["#8FD0A8", "#4F8A6A", "#ecefec"]}
+          particleCount={120}
+          particleSpread={12}
+          speed={0.08}
           particleBaseSize={100}
           moveParticlesOnHover
           alphaParticles={false}
@@ -28,13 +26,13 @@ export default function Hero() {
         />
       </div>
 
-      {/* CONTENT */}
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 text-center gap-3">
-        {/* READY FOR JOB + ROTATING TEXT */}
+      <div className="pointer-events-none absolute right-[-12rem] top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-[#8FD0A8]/20 lg:block" />
+      <div className="pointer-events-none absolute right-[-7rem] top-1/2 hidden h-[24rem] w-[24rem] -translate-y-1/2 rounded-full border border-[#8FD0A8]/10 lg:block" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 lg:px-12">
         <AnimatedContent
-          distance={100}
-          direction="horizontal"
-          reverse={false}
+          distance={60}
+          direction="vertical"
           duration={1.25}
           ease="power3.out"
           initialOpacity={0}
@@ -43,42 +41,42 @@ export default function Hero() {
           threshold={0.1}
           delay={0}
         >
-          <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-xl font-bold">
-            <span className="text-white">READY FOR JOB</span>
-
-            <div className="inline-flex min-w-[260px] justify-center overflow-hidden rounded-lg bg-gradient-to-r from-blue-500 to-violet-500 px-4 py-2 text-white shadow-lg shadow-violet-500/20">
-              <RotatingText
-                texts={[
-                  "Web Developer",
-                  "Frontend Developer",
-                  "Backend Developer",
-                ]}
-                mainClassName="font-bold"
-                staggerFrom="last"
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                exit={{ y: "-120%" }}
-                staggerDuration={0.025}
-                splitLevelClassName="overflow-hidden"
-                transition={{
-                  type: "spring",
-                  damping: 30,
-                  stiffness: 400,
-                }}
-                rotationInterval={2000}
-                splitBy="characters"
-                auto
-                loop
-              />
-            </div>
+          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#8FD0A8]/25 bg-[#8FD0A8]/10 px-4 py-2">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8FD0A8] opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#8FD0A8]" />
+            </span>
+            <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#B9C1BC]">
+              Ready for jobs
+            </span>
+          </div>
+          <div className="mt-2 flex h-12 w-full max-w-72 items-center justify-center overflow-hidden rounded-lg border border-[#8FD0A8]/30 bg-[#1E2320] px-3 text-center text-base font-semibold text-[#8FD0A8] sm:w-72 sm:text-lg">
+            <RotatingText
+              texts={[
+                "Front-end Developer",
+                "Back-end Developer",
+                "Full-stack Developer",
+                "Software Engineer",
+              ]}
+              mainClassName="w-full justify-center font-semibold leading-none"
+              staggerFrom="last"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "-120%" }}
+              staggerDuration={0.025}
+              splitLevelClassName="overflow-hidden"
+              rotationInterval={2200}
+              splitBy="words"
+              auto
+              loop
+            />
           </div>
         </AnimatedContent>
 
-        <div className="flex flex-col items-center justify-center gap-5 text-center">
-          {/* HELLO */}
+        <div className="max-w-4xl">
           <SplitText
             text="HELLO, I'M"
-            className="text-sm font-medium uppercase tracking-[0.5em] text-blue-400 sm:text-base"
+            className="mb-5 block text-sm font-semibold uppercase tracking-[0.45em] text-[#8FD0A8] sm:text-base"
             delay={50}
             duration={1.3}
             ease="power3.out"
@@ -87,14 +85,13 @@ export default function Hero() {
             to={{ opacity: 1, y: 0 }}
             threshold={0.1}
             rootMargin="-100px"
-            textAlign="center"
+            textAlign="left"
             onLetterAnimationComplete={handleAnimationComplete}
           />
 
-          {/* NAME */}
           <SplitText
             text="Dennis."
-            className="text-4xl font-black tracking-tight sm:text-7xl md:text-8xl"
+            className="block text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.05] tracking-[-0.02em] text-[#ecefec]"
             delay={50}
             duration={1.4}
             ease="power3.out"
@@ -103,70 +100,45 @@ export default function Hero() {
             to={{ opacity: 1, y: 0 }}
             threshold={0.1}
             rootMargin="-100px"
-            textAlign="center"
+            textAlign="left"
             onLetterAnimationComplete={handleAnimationComplete}
           />
-    {/* ROLE */}
-          <SplitText
-            text="FullStack Developer"
-            className="text-2xl font-bold sm:text-3xl md:text-4xl"
-            delay={50}
-            duration={1.45}
-            ease="power3.out"
-            splitType="chars"
-            from={{ opacity: 0, y: 40 }}
-            to={{ opacity: 1, y: 0 }}
-            threshold={0.1}
-            rootMargin="-100px"
-            textAlign="center"
-            onLetterAnimationComplete={handleAnimationComplete}
-          />
-        </div>
 
-        <div>
           <BlurText
-            text="I am a passionate FullStack Developer with expertise in both frontend and backend development. My goal is to contribute to innovative projects and continuously enhance my skills in the ever-evolving field of web development."
+            text="Web developer building thoughtful interfaces, practical applications, and digital experiences that feel clear, fast, and human."
             delay={50}
             animateBy="words"
             direction="top"
             onAnimationComplete={handleAnimationComplete}
-            className="mx-auto max-w-4xl text-center text-base leading-8 text-neutral-400 sm:text-lg md:text-xl"
+            className="mt-7 max-w-2xl text-lg leading-8 text-[#B9C1BC] sm:text-xl"
           />
         </div>
 
-        <FadeContent
-          blur={true}
-          duration={1000}
-          ease="power2.out"
-          initialOpacity={0}
-        >
-          {/* BUTTON */}
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <FadeContent blur duration={1000} ease="power2.out" initialOpacity={0}>
+          <div className="mt-9 flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="rounded-full bg-gradient-to-r from-blue-500 to-violet-500 px-6 py-3 font-medium text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-violet-500/30"
+              className="min-h-11 rounded-lg bg-[#8FD0A8] px-6 py-3 text-base font-semibold text-[#0E1F16] transition-colors hover:bg-[#A6DCBB]"
             >
               View My Projects
             </a>
 
             <a
-              href="./cv/Dennis Adzua firdaus-resume.pdf"
+              href="./cv/dennisResume.pdf"
               download
-              className="rounded-full border border-white/10 bg-white/5 px-6 py-3 font-medium text-white backdrop-blur-sm transition-all duration-300 hover:border-blue-400/50 hover:bg-blue-500/10 hover:text-blue-300"
+              className="min-h-11 rounded-lg border border-[#6B746E] px-6 py-3 text-base font-semibold text-[#ecefec] transition-colors hover:bg-[#1E2320]"
             >
               Download CV
             </a>
           </div>
         </FadeContent>
 
-        {/* SCROLL */}
         <a
           href="#about"
-          className="mt-12 flex flex-col items-center gap-3 text-xs uppercase tracking-[0.4em] text-neutral-500 transition-colors hover:text-cyan-400"
+          className="mt-14 flex w-fit items-center gap-3 text-xs uppercase tracking-[0.35em] text-[#929A95] transition-colors hover:text-[#8FD0A8]"
         >
           <span>Scroll</span>
-
-          <span className="h-10 w-px bg-gradient-to-b from-neutral-500 to-transparent" />
+          <span className="h-px w-12 bg-[#929A95]" />
         </a>
       </div>
     </section>

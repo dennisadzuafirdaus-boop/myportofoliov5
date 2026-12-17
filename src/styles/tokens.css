@@ -1,0 +1,48 @@
+:root {
+  --font-heading: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Source Sans 3 Variable", system-ui, sans-serif;
+
+  --bg: #ffffff;
+  --text-primary: #1a1d1b;
+  --text-secondary: #4a524d;
+  --text-muted: #656d68;
+  --text-link: #1f5c45;
+
+  --btn-primary-bg: #1f5c45;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #174a37;
+  --btn-primary-active: #113a2b;
+
+  --btn-secondary-text: #1a1d1b;
+  --btn-secondary-border: #7c857f;
+  --btn-secondary-hover: #eef1ef;
+  --btn-secondary-active: #e2e7e4;
+
+  --btn-danger-bg: #a8322a;
+  --btn-danger-text: #ffffff;
+  --btn-danger-hover: #8a2821;
+  --btn-danger-active: #72201b;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121513;
+  --text-primary: #ecefec;
+  --text-secondary: #b9c1bc;
+  --text-muted: #929a95;
+  --text-link: #8fd0a8;
+
+  --btn-primary-bg: #8fd0a8;
+  --btn-primary-text: #0e1f16;
+  --btn-primary-hover: #a6dcbb;
+  --btn-primary-active: #75bf92;
+
+  --btn-secondary-text: #ecefec;
+  --btn-secondary-border: #6b746e;
+  --btn-secondary-hover: #1e2320;
+  --btn-secondary-active: #282e2a;
+
+  --btn-danger-bg: #f08a80;
+  --btn-danger-text: #2a0d0a;
+  --btn-danger-hover: #f4a49c;
+  --btn-danger-active: #e57368;
+}

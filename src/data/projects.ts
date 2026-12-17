@@ -97,7 +97,7 @@ export const projects: Project[] = [
     year: "2026",
 
     shortDescription:
-      "A full-stack event ticketing platform built with the MERN stack — featuring event discovery, secure ticket checkout with payment gateway integration, QR-based e-tickets, and dedicated dashboards for managers and admins.",
+      "An event ticketing platform built with the MERN stack — featuring event discovery, secure ticket checkout with payment gateway integration, QR-based e-tickets, and dedicated dashboards for managers and admins.",
 
     description:
       "Event Acara is an event ticketing platform that lets people discover events, buy tickets online, and get their e-ticket in minutes. The landing page is designed to be modern and conversion-focused, guiding visitors from browsing events to completing a purchase with as few steps as possible. Behind the storefront, the platform runs on a multi-role system: members buy and manage their tickets, managers create and run their events, and admins oversee users, transactions, and the platform as a whole. The application is built with React.js on the frontend, communicating with a RESTful API powered by Node.js and Express.js, with MongoDB as the database. Role-based access control keeps each dashboard and its data separated and secure.",

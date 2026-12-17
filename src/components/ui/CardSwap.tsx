@@ -171,7 +171,7 @@ interface SwapApi {
 
 const THEMES: Record<'dark' | 'light', Record<string, string>> = {
   dark: {
-    '--swap-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
+    '--swap-tile': '#1e2320',
     '--swap-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--swap-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--swap-shadow': '0 30px 60px -24px rgba(0, 0, 0, 0.8), 0 10px 24px -12px rgba(0, 0, 0, 0.55)',
@@ -181,7 +181,7 @@ const THEMES: Record<'dark' | 'light', Record<string, string>> = {
     '--swap-shade': '#100e15'
   },
   light: {
-    '--swap-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
+    '--swap-tile': '#ecefec',
     '--swap-tile-edge': 'rgba(24, 24, 27, 0.08)',
     '--swap-tile-highlight': 'rgba(255, 255, 255, 1)',
     '--swap-shadow': '0 30px 60px -28px rgba(24, 24, 27, 0.35), 0 10px 24px -14px rgba(24, 24, 27, 0.2)',

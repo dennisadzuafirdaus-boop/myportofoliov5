@@ -5,6 +5,7 @@ type BlurTextProps = {
   text?: string;
   delay?: number;
   className?: string;
+  textAlign?: "left" | "center" | "right" | "justify";
   animateBy?: "words" | "letters";
   direction?: "top" | "bottom";
   threshold?: number;
@@ -36,6 +37,7 @@ const BlurText: React.FC<BlurTextProps> = ({
   text = "",
   delay = 200,
   className = "",
+  textAlign = "center",
   animateBy = "words",
   direction = "top",
   threshold = 0.1,
@@ -97,7 +99,15 @@ const BlurText: React.FC<BlurTextProps> = ({
   return (
     <p
       ref={ref}
-      className={`blur-text ${className} flex flex-wrap justify-center text-center`}
+      className={`blur-text ${className} ${
+        textAlign === "center"
+          ? "flex flex-wrap justify-center text-center"
+          : textAlign === "justify"
+            ? "text-justify"
+            : textAlign === "right"
+              ? "text-right"
+              : "text-left"
+      }`}
     >
       {elements.map((segment, index) => {
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);

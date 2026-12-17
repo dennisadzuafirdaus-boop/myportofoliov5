@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 import Particles from "../ui/Particles";
@@ -7,14 +7,15 @@ import SkillOrbit from "../ui/SkillOrbit";
 import {
   skills,
   skillCategories,
-  type Skill,
   type SkillFilter,
 } from "../../data/Skills";
 
 const Skills: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<SkillFilter>("All");
-
-  const [activeSkill, setActiveSkill] = useState<Skill | null>(null);
+  const [skillRotation, setSkillRotation] = useState({
+    filter: "All" as SkillFilter,
+    index: 0,
+  });
 
   const filteredSkills = useMemo(() => {
     if (activeFilter === "All") {
@@ -26,13 +27,36 @@ const Skills: React.FC = () => {
 
   const handleFilterChange = (filter: SkillFilter) => {
     setActiveFilter(filter);
-    setActiveSkill(null);
   };
+
+  const skillCount = filteredSkills.length;
+
+  useEffect(() => {
+    if (skillCount < 2) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setSkillRotation((current) => ({
+        filter: activeFilter,
+        index:
+          ((current.filter === activeFilter ? current.index : 0) + 1) %
+          skillCount,
+      }));
+    }, 4000);
+
+    return () => window.clearInterval(intervalId);
+  }, [activeFilter, skillCount]);
+
+  const activeSkill =
+    filteredSkills[
+      skillRotation.filter === activeFilter ? skillRotation.index : 0
+    ] ?? null;
 
   return (
     <section
       id="skills"
-      className="relative scroll-mt-24 overflow-hidden bg-black px-5 py-20 sm:px-6 sm:py-24 lg:px-8"
+      className="relative scroll-mt-24 overflow-hidden bg-black px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
       {/* ================================================= */}
       {/* PARTICLES BACKGROUND */}
@@ -40,7 +64,7 @@ const Skills: React.FC = () => {
 
       <div className="absolute inset-0 z-0">
         <Particles
-          particleColors={["#ffffff"]}
+          particleColors={["#8FD0A8", "#4F8A6A", "#ecefec"]}
           particleCount={200}
           particleSpread={10}
           speed={0.1}
@@ -54,7 +78,7 @@ const Skills: React.FC = () => {
 
       {/* Dark overlay */}
 
-      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_0%,rgba(0,0,0,0.75)_65%,#000_100%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-[5] bg-black/40" />
 
       {/* Top glow */}
 
@@ -91,16 +115,16 @@ const Skills: React.FC = () => {
             My Toolkit
           </p>
 
-          <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
+          <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
             Technologies I{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="text-[#8FD0A8]">
               Work With
             </span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-neutral-500 sm:text-base">
-            A collection of technologies and tools I use to transform ideas into
-            functional, modern, and interactive digital experiences.
+            I am learning these technologies step by step and practicing them
+            in personal and academic projects.
           </p>
         </motion.div>
 
@@ -136,14 +160,14 @@ const Skills: React.FC = () => {
                 onClick={() => handleFilterChange(category)}
                 className={`relative overflow-hidden rounded-full border px-5 py-2.5 text-xs font-medium transition-all duration-300 sm:text-sm ${
                   active
-                    ? "border-blue-400/30 bg-blue-500/10 text-blue-300 shadow-[0_0_25px_rgba(59,130,246,0.1)]"
+                    ? "border-blue-400/30 bg-blue-500/10 text-blue-300 shadow-[0_0_25px_rgba(143,208,168,0.1)]"
                     : "border-white/10 bg-white/[0.025] text-neutral-500 hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="skill-filter"
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-500/10 to-violet-500/10"
+                    className="absolute inset-0 -z-10 rounded-full bg-[#8FD0A8]/10"
                   />
                 )}
 
@@ -157,7 +181,7 @@ const Skills: React.FC = () => {
         {/* ORBIT + INFO */}
         {/* ================================================= */}
 
-        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="mt-12 grid items-center gap-8 sm:mt-16 sm:gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Orbit */}
 
           <motion.div
@@ -181,7 +205,6 @@ const Skills: React.FC = () => {
             <SkillOrbit
               skills={filteredSkills}
               activeSkill={activeSkill}
-              onSkillSelect={setActiveSkill}
             />
           </motion.div>
 
@@ -209,7 +232,7 @@ const Skills: React.FC = () => {
                   transition={{
                     duration: 0.35,
                   }}
-                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-7 backdrop-blur-xl sm:p-9"
+                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-xl sm:p-9"
                 >
                   {/* Glow */}
 
@@ -231,7 +254,7 @@ const Skills: React.FC = () => {
                     {/* Category */}
 
                     <p className="text-xs uppercase tracking-[0.3em] text-blue-400">
-                      {activeSkill.category}
+                      {activeSkill.category} · Beginner
                     </p>
 
                     {/* Name */}
@@ -249,14 +272,14 @@ const Skills: React.FC = () => {
                     {/* Line */}
 
                     <div className="mt-8 h-px w-full bg-white/10">
-                      <div className="h-px w-1/3 bg-gradient-to-r from-blue-400 to-violet-500" />
+                      <div className="h-px w-1/3 bg-[#8FD0A8]" />
                     </div>
 
                     {/* Small text */}
 
                     <p className="mt-6 text-xs leading-5 text-neutral-600">
-                      Part of my development toolkit and used across personal
-                      projects, academic projects, and professional experience.
+                      I am still learning and building confidence with this
+                      technology.
                     </p>
                   </div>
                 </motion.div>
@@ -278,27 +301,26 @@ const Skills: React.FC = () => {
                   transition={{
                     duration: 0.35,
                   }}
-                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-7 backdrop-blur-xl sm:p-9"
+                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-xl sm:p-9"
                 >
                   <div className="pointer-events-none absolute -bottom-20 -right-20 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl" />
 
                   <div className="relative z-10">
                     <p className="text-xs uppercase tracking-[0.3em] text-violet-400">
-                      Fullstack Developer
+                      Currently Learning
                     </p>
 
                     <h3 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-                      Building from{" "}
-                      <span className="bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent">
+                      Learning{" "}
+                      <span className="text-[#8FD0A8]">
                         Frontend
                       </span>{" "}
                       to Backend.
                     </h3>
 
                     <p className="mt-5 text-sm leading-7 text-neutral-400 sm:text-base">
-                      I work across the stack, from designing interfaces and
-                      building interactive experiences to developing backend
-                      logic, APIs, and database systems.
+                      I am a beginner exploring both frontend and backend
+                      development, one project and technology at a time.
                     </p>
 
                     <div className="mt-8 grid grid-cols-2 gap-3">
@@ -381,7 +403,7 @@ const Skills: React.FC = () => {
           }}
           className="mx-auto mt-20 max-w-2xl text-center"
         >
-          <div className="mx-auto mb-6 h-px w-24 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+          <div className="mx-auto mb-6 h-px w-24 bg-[#8FD0A8]" />
 
           <p className="text-xs leading-6 text-neutral-600 sm:text-sm">
             Always learning, experimenting, and exploring new technologies to

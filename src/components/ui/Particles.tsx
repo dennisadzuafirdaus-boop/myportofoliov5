@@ -18,6 +18,7 @@ interface ParticlesProps {
 }
 
 const defaultColors: string[] = ['#ffffff', '#ffffff', '#ffffff'];
+let webGLUnavailable = false;
 
 const hexToRgb = (hex: string): [number, number, number] => {
   hex = hex.replace(/^#/, '');
@@ -120,9 +121,35 @@ const Particles: React.FC<ParticlesProps> = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || webGLUnavailable) return;
 
-    const renderer = new Renderer({ dpr: pixelRatio, depth: false, alpha: true });
+    const canvas = document.createElement('canvas');
+    const contextAttributes: WebGLContextAttributes = { alpha: true, depth: false };
+    let context: WebGL2RenderingContext | WebGLRenderingContext | null;
+
+    try {
+      const webgl2Context = canvas.getContext('webgl2', contextAttributes);
+      context =
+        webgl2Context ??
+        canvas.getContext('webgl', contextAttributes);
+    } catch (error) {
+      webGLUnavailable = true;
+      console.error('Particles background disabled: WebGL is unavailable.', error);
+      return;
+    }
+
+    if (!context) {
+      webGLUnavailable = true;
+      console.warn('Particles background disabled: WebGL is unavailable.');
+      return;
+    }
+
+    const renderer = new Renderer({
+      canvas,
+      dpr: pixelRatio,
+      depth: false,
+      alpha: true,
+    });
     const gl = renderer.gl;
     container.appendChild(gl.canvas);
     gl.clearColor(0, 0, 0, 0);
@@ -233,6 +260,7 @@ const Particles: React.FC<ParticlesProps> = ({
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas);
       }
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [

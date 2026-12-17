@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 import type { Skill } from "../../data/Skills";
@@ -6,7 +6,6 @@ import type { Skill } from "../../data/Skills";
 interface SkillOrbitProps {
   skills: Skill[];
   activeSkill: Skill | null;
-  onSkillSelect: (skill: Skill) => void;
 }
 
 interface OrbitItemProps {
@@ -15,8 +14,6 @@ interface OrbitItemProps {
   total: number;
   radius: number;
   duration: number;
-  paused: boolean;
-  onSelect: (skill: Skill) => void;
 }
 
 const OrbitItem: React.FC<OrbitItemProps> = ({
@@ -25,8 +22,6 @@ const OrbitItem: React.FC<OrbitItemProps> = ({
   total,
   radius,
   duration,
-  paused,
-  onSelect,
 }) => {
   const angle = (360 / total) * index;
 
@@ -39,9 +34,7 @@ const OrbitItem: React.FC<OrbitItemProps> = ({
         marginLeft: -radius,
         marginTop: -radius,
       }}
-      animate={{
-        rotate: paused ? angle : [angle, angle + 360],
-      }}
+      animate={{ rotate: [angle, angle + 360] }}
       transition={{
         duration,
         repeat: Infinity,
@@ -49,36 +42,29 @@ const OrbitItem: React.FC<OrbitItemProps> = ({
         repeatType: "loop",
       }}
     >
-      <motion.button
-        type="button"
-        onClick={() => onSelect(skill)}
+      <motion.div
+        aria-hidden="true"
         className="absolute left-1/2 top-0 -translate-x-1/2"
-        whileHover={{
-          scale: 1.15,
-        }}
-        aria-label={`View ${skill.name}`}
+        whileHover={{ scale: 1.15 }}
       >
         <div className="group relative">
-          {/* Glow */}
           <div className="absolute -inset-3 rounded-full bg-blue-500/20 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
 
-          {/* Icon */}
-          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-black/80 shadow-xl backdrop-blur-md transition-all duration-300 group-hover:border-blue-400/40 group-hover:bg-blue-500/10 sm:h-16 sm:w-16">
+          <div className="relative flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-black/80 shadow-xl backdrop-blur-md transition-all duration-300 group-hover:border-blue-400/40 group-hover:bg-blue-500/10 sm:h-16 sm:w-16">
             <svg
               viewBox="0 0 24 24"
-              className="h-7 w-7 transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8"
+              className="h-5 w-5 transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8"
               fill={`#${skill.icon.hex}`}
             >
               <path d={skill.icon.path} />
             </svg>
           </div>
 
-          {/* Name */}
           <div className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-black/80 px-3 py-1 text-[10px] font-medium text-neutral-300 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
             {skill.name}
           </div>
         </div>
-      </motion.button>
+      </motion.div>
     </motion.div>
   );
 };
@@ -86,10 +72,7 @@ const OrbitItem: React.FC<OrbitItemProps> = ({
 const SkillOrbit: React.FC<SkillOrbitProps> = ({
   skills,
   activeSkill,
-  onSkillSelect,
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -106,17 +89,17 @@ const SkillOrbit: React.FC<SkillOrbitProps> = ({
     };
   }, []);
 
-  const orbitSkills = useMemo(() => {
-    return skills.slice(0, isMobile ? 8 : 12);
-  }, [skills, isMobile]);
+  const orbitSkills = skills;
 
-  const radius = isMobile ? 115 : 175;
+  const radius = isMobile
+    ? orbitSkills.length > 12
+      ? 92
+      : 100
+    : 175;
 
   return (
     <div
       className="relative mx-auto flex aspect-square w-full max-w-[520px] items-center justify-center"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
     >
       {/* ========================= */}
       {/* OUTER GLOW */}
@@ -159,10 +142,10 @@ const SkillOrbit: React.FC<SkillOrbitProps> = ({
           stiffness: 200,
           damping: 15,
         }}
-        className="relative z-20 flex h-36 w-36 items-center justify-center rounded-full border border-blue-400/20 bg-black/80 shadow-[0_0_80px_rgba(59,130,246,0.15)] backdrop-blur-xl sm:h-44 sm:w-44"
+        className="relative z-20 flex h-32 w-32 items-center justify-center rounded-full border border-blue-400/20 bg-black/80 shadow-[0_0_80px_rgba(143,208,168,0.15)] backdrop-blur-xl sm:h-44 sm:w-44"
       >
         {/* Inner glow */}
-        <div className="pointer-events-none absolute inset-3 rounded-full bg-gradient-to-br from-blue-500/10 via-violet-500/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-3 rounded-full bg-[#8FD0A8]/10" />
 
         <div className="relative text-center">
           {activeSkill ? (
@@ -193,7 +176,7 @@ const SkillOrbit: React.FC<SkillOrbitProps> = ({
                 Developer
               </p>
 
-              <div className="mx-auto mt-3 h-px w-10 bg-gradient-to-r from-blue-400 to-violet-500" />
+              <div className="mx-auto mt-3 h-px w-10 bg-[#8FD0A8]" />
             </>
           )}
         </div>
@@ -211,8 +194,6 @@ const SkillOrbit: React.FC<SkillOrbitProps> = ({
           total={orbitSkills.length}
           radius={radius}
           duration={isMobile ? 30 : 38}
-          paused={isHovered}
-          onSelect={onSkillSelect}
         />
       ))}
 
@@ -223,10 +204,10 @@ const SkillOrbit: React.FC<SkillOrbitProps> = ({
       {!activeSkill && (
         <motion.p
           initial={{ opacity: 0 }}
-          animate={{ opacity: isHovered ? 1 : 0.5 }}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] uppercase tracking-[0.25em] text-neutral-600"
+          animate={{ opacity: 0.7 }}
+          className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] uppercase tracking-[0.15em] text-neutral-600 sm:text-[10px] sm:tracking-[0.25em]"
         >
-          Hover & click a technology
+          Tools rotate automatically
         </motion.p>
       )}
     </div>

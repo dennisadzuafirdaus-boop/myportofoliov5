@@ -150,33 +150,16 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
   );
 };
 
-export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
+export const MobileNav = ({ children, className }: MobileNavProps) => {
   return (
-    <motion.div
-      animate={{
-        backdropFilter: visible ? "blur(10px)" : "none",
-        boxShadow: visible
-          ? "0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset"
-          : "none",
-        width: visible ? "90%" : "100%",
-        paddingRight: visible ? "12px" : "0px",
-        paddingLeft: visible ? "12px" : "0px",
-        borderRadius: visible ? "4px" : "2rem",
-        y: visible ? 20 : 0,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 200,
-        damping: 50,
-      }}
+    <div
       className={cn(
-        "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-transparent px-0 py-2 lg:hidden",
-        visible && "bg-white/80 dark:bg-neutral-950/80",
+        "fixed right-4 top-4 z-[10000] flex w-auto max-w-none flex-col items-end bg-transparent p-0 lg:hidden",
         className,
       )}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 
@@ -211,7 +194,7 @@ export const MobileNavMenu = ({
           exit={{ opacity: 0 }}
           onClick={onClose}
           className={cn(
-            "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-lg bg-white px-4 py-8 shadow-lg dark:bg-neutral-950",
+            "absolute right-0 top-14 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col items-start justify-start gap-2 rounded-2xl border border-white/10 bg-black/95 px-3 py-4 text-white shadow-xl backdrop-blur-xl",
             className,
           )}
         >
@@ -229,10 +212,16 @@ export const MobileNavToggle = ({
   isOpen: boolean;
   onClick: () => void;
 }) => {
-  return isOpen ? (
-    <IconX className="text-black dark:text-white" onClick={onClick} />
-  ) : (
-    <IconMenu2 className="text-black dark:text-white" onClick={onClick} />
+  return (
+    <button
+      type="button"
+      aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+      aria-expanded={isOpen}
+      onClick={onClick}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/80 text-blue-300 shadow-lg backdrop-blur-xl transition-colors hover:border-blue-400/40 hover:bg-blue-500/10"
+    >
+      {isOpen ? <IconX size={22} /> : <IconMenu2 size={22} />}
+    </button>
   );
 };
 
@@ -279,7 +268,7 @@ export const NavbarButton = ({
     dark: "bg-black text-white shadow-[0_0_24px_rgba(34,42,53,0.06),0_1px_1px_rgba(0,0,0,0.05),0_0_0_1px_rgba(34,42,53,0.04),0_0_4px_rgba(34,42,53,0.08),0_16px_68px_rgba(47,48,55,0.05),0_1px_0_rgba(255,255,255,0.1)_inset]",
 
     gradient:
-      "bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-[0px_2px_0px_0px_rgba(255,255,255,0.3)_inset]",
+      "bg-[#8FD0A8] text-[#0E1F16] shadow-[0px_2px_0px_0px_rgba(255,255,255,0.18)_inset]",
   };
 
   return React.createElement(

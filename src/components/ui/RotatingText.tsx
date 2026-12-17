@@ -112,7 +112,7 @@ export default function RotatingText({
       <AnimatePresence mode="wait">
         <motion.span
           key={currentIndex}
-          className="inline-flex flex-wrap"
+          className="inline-flex w-full flex-wrap justify-center"
           initial={initial}
           animate={animate}
           exit={exit}

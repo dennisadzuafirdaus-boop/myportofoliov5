@@ -79,7 +79,7 @@ const NavbarSection = () => {
         <NavbarButton
           href="#contact"
           variant="gradient"
-          className="relative z-20 bg-gradient-to-r from-blue-500 to-violet-500"
+          className="relative z-20 bg-[#8FD0A8] text-[#0E1F16] hover:bg-[#A6DCBB]"
         >
           Hire Me
         </NavbarButton>
@@ -87,14 +87,7 @@ const NavbarSection = () => {
 
       {/* MOBILE */}
       <MobileNav>
-        <MobileNavHeader>
-          <a
-            href="#home"
-            className="relative z-20 px-2 py-1 text-xl font-bold text-white"
-          >
-            Dennis<span className="text-blue-400">.</span>
-          </a>
-
+        <MobileNavHeader className="justify-end">
           <MobileNavToggle
             isOpen={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -104,19 +97,24 @@ const NavbarSection = () => {
         <MobileNavMenu
           isOpen={isMobileMenuOpen}
           onClose={() => setIsMobileMenuOpen(false)}
+          className="border border-white/10 bg-black/95 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl"
         >
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.link}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full rounded-lg px-4 py-3 text-neutral-200 transition hover:bg-white/10"
+              className="w-full rounded-lg px-4 py-3 text-neutral-300 transition hover:bg-blue-500/10 hover:text-blue-300"
             >
               {item.name}
             </a>
           ))}
 
-          <NavbarButton href="#contact" variant="gradient" className="w-full">
+          <NavbarButton
+            href="#contact"
+            variant="gradient"
+            className="w-full bg-[#8FD0A8] text-[#0E1F16] hover:bg-[#A6DCBB]"
+          >
             Hire Me
           </NavbarButton>
         </MobileNavMenu>

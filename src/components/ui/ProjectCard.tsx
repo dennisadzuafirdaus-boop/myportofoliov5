@@ -67,7 +67,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => {
       >
         {/* Glow */}
         <div
-          className={`pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-500/20 via-violet-500/20 to-cyan-500/20 blur-xl transition-opacity duration-500 ${
+          className={`pointer-events-none absolute -inset-1 rounded-3xl bg-[#8FD0A8]/20 blur-xl transition-opacity duration-500 ${
             isHovered ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -92,7 +92,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => {
             </div>
 
             {/* Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-black/30" />
 
             {/* Category */}
             <div className="absolute left-5 top-5">

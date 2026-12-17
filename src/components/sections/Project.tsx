@@ -45,7 +45,7 @@ const Projects: React.FC = () => {
 
                 <h2 className="text-4xl font-bold text-white md:text-5xl">
                   Featured{" "}
-                  <span className="bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent">
+                  <span className="text-[#8FD0A8]">
                     Projects
                   </span>
                 </h2>

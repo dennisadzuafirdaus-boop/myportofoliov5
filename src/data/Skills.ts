@@ -9,10 +9,12 @@ import {
   siLaravel,
   siNodedotjs,
   siMysql,
+  siMongodb,
+  siExpress,
+  siSupabase,
   siGit,
   siGithub,
   siVite,
-  siPostman,
 } from "simple-icons";
 
 export type SkillCategory = "Frontend" | "Backend" | "Database" | "Tools";
@@ -37,7 +39,7 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: siReact,
     description:
-      "Building interactive and reusable user interfaces using component-based architecture.",
+      "Learning the fundamentals of building reusable user interfaces with components.",
     featured: true,
   },
 
@@ -47,7 +49,7 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: siJavascript,
     description:
-      "Creating dynamic functionality and interactive experiences for modern web applications.",
+      "Practicing JavaScript basics to add dynamic behavior to web pages.",
     featured: true,
   },
 
@@ -57,7 +59,7 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: siTypescript,
     description:
-      "Writing more predictable and maintainable JavaScript applications with static typing.",
+      "Learning how types can make JavaScript code easier to understand and maintain.",
   },
 
   {
@@ -66,7 +68,7 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: siHtml5,
     description:
-      "Creating semantic, accessible, and structured web interfaces.",
+      "Learning to structure web pages with clear and meaningful HTML.",
   },
   {
     id: "tailwind",
@@ -74,7 +76,7 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: siTailwindcss,
     description:
-      "Building responsive and modern interfaces using utility-first CSS.",
+      "Practicing responsive styling with Tailwind CSS utility classes.",
     featured: true,
   },
 
@@ -84,7 +86,7 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: siNextdotjs,
     description:
-      "Building modern React applications with routing and optimized rendering.",
+      "Exploring Next.js fundamentals, including routing and rendering React pages.",
   },
 
   // =========================
@@ -97,7 +99,7 @@ export const skills: Skill[] = [
     category: "Backend",
     icon: siPhp,
     description:
-      "Developing server-side applications, business logic, and web systems.",
+      "Learning PHP basics for handling server-side logic in web applications.",
     featured: true,
   },
 
@@ -107,7 +109,7 @@ export const skills: Skill[] = [
     category: "Backend",
     icon: siLaravel,
     description:
-      "Building structured backend applications, authentication systems, and APIs.",
+      "Exploring Laravel fundamentals for organizing backend application features.",
     featured: true,
   },
 
@@ -117,7 +119,16 @@ export const skills: Skill[] = [
     category: "Backend",
     icon: siNodedotjs,
     description:
-      "Building JavaScript-based backend services and application APIs.",
+      "Learning to run JavaScript on the server and create simple backend features.",
+  },
+
+  {
+    id: "express",
+    name: "Express.js",
+    category: "Backend",
+    icon: siExpress,
+    description:
+      "Learning the basics of building routes and APIs with Express.js.",
   },
 
   // =========================
@@ -130,8 +141,26 @@ export const skills: Skill[] = [
     category: "Database",
     icon: siMysql,
     description:
-      "Designing, managing, and querying relational databases for web applications.",
+      "Practicing relational database basics, including tables and simple queries.",
     featured: true,
+  },
+
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    category: "Database",
+    icon: siMongodb,
+    description:
+      "Learning how to store and work with document-based data in MongoDB.",
+  },
+
+  {
+    id: "supabase",
+    name: "Supabase",
+    category: "Database",
+    icon: siSupabase,
+    description:
+      "Exploring Supabase basics for working with hosted databases and backend features.",
   },
 
   // =========================
@@ -144,7 +173,7 @@ export const skills: Skill[] = [
     category: "Tools",
     icon: siGit,
     description:
-      "Managing source code versions and maintaining development workflows.",
+      "Learning everyday Git commands to track changes in my projects.",
   },
 
   {
@@ -153,7 +182,7 @@ export const skills: Skill[] = [
     category: "Tools",
     icon: siGithub,
     description:
-      "Managing repositories, version control, and collaborative development.",
+      "Practicing how to store and manage project repositories on GitHub.",
   },
 
   {
@@ -162,16 +191,9 @@ export const skills: Skill[] = [
     category: "Tools",
     icon: siVite,
     description:
-      "Using fast modern tooling for frontend development with React.",
+      "Using Vite to start and build frontend projects while learning its workflow.",
   },
 
-  {
-    id: "postman",
-    name: "Postman",
-    category: "Tools",
-    icon: siPostman,
-    description: "Testing and debugging APIs during application development.",
-  },
 ];
 
 export const skillCategories = [
