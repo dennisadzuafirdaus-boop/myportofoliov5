@@ -29,6 +29,10 @@ const NavbarSection = () => {
       link: "#experience",
     },
     {
+      name: "Certificates",
+      link: "#certificates",
+    },
+    {
       name: "Projects",
       link: "#projects",
     },
@@ -76,13 +80,13 @@ const NavbarSection = () => {
         <NavItems items={navItems} onItemClick={handleNavClick} />
 
         {/* Button */}
-        <NavbarButton
+        {/* <NavbarButton
           href="#contact"
           variant="gradient"
           className="relative z-20 bg-[#8FD0A8] text-[#0E1F16] hover:bg-[#A6DCBB]"
         >
           Hire Me
-        </NavbarButton>
+        </NavbarButton> */}
       </NavBody>
 
       {/* MOBILE */}

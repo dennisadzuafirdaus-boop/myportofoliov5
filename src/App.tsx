@@ -2,6 +2,7 @@ import NavbarSection from "./components/sections/Navbar";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Experience from "./components/sections/Experience";
+import Certificates from "./components/sections/Certificates";
 import Project from "./components/sections/Project";
 import Skills from "./components/sections/Skills";
 import Contact from "./components/sections/Contact";
@@ -22,6 +23,8 @@ function App() {
       <section id="experience">
         <Experience />
       </section>
+
+      <Certificates />
 
       <section id="project">
         <Project />

@@ -185,30 +185,6 @@ const experiences: ExperienceData[] = [
     ],
 
     images: ekaMuliaImages,
-
-    /*
-    |--------------------------------------------------------------------------
-    | Sertifikat
-    |--------------------------------------------------------------------------
-    */
-
-    certificates: [
-      {
-        name: "Sertifikat MagangHub",
-
-        file: "/documents/experience/sertifikat_magangHub.pdf",
-
-        description: "Sertifikat pengalaman mengikuti program MagangHub.",
-      },
-
-      {
-        name: "Sertifikat RS Helsa",
-
-        file: "/documents/experience/sertifikatRsHelsa.pdf",
-
-        description: "Sertifikat pengalaman magang di RS Helsa.",
-      },
-    ],
   },
 ];
 
