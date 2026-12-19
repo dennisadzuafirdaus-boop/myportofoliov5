@@ -105,12 +105,13 @@ export default function Hero() {
           />
 
           <BlurText
-            text="Web developer building thoughtful interfaces, practical applications, and digital experiences that feel clear, fast, and human."
+            text="I’m a web developer who enjoys turning ideas into thoughtful, easy-to-use digital experiences. I build responsive interfaces and practical applications with a focus on clear design, reliable functionality, and maintainable code. From shaping a polished front end to connecting it with the systems behind it, I aim to create products that feel fast, intuitive, and genuinely useful to the people who use them."
             delay={50}
             animateBy="words"
             direction="top"
+            textAlign="justify"
             onAnimationComplete={handleAnimationComplete}
-            className="mt-7 max-w-2xl text-lg leading-8 text-[#B9C1BC] sm:text-xl"
+            className="mt-6 block max-w-3xl text-base leading-relaxed text-[#B9C1BC] sm:text-lg"
           />
         </div>
 

@@ -69,7 +69,7 @@ const NavbarSection = () => {
         {/* Logo */}
         <a
           href="#home"
-          className="relative z-20 flex items-center gap-2 px-2 py-1"
+          className="relative z-20 mr-2 flex items-center gap-2 px-2 py-1 lg:mr-8"
         >
           <span className="text-xl font-bold text-white">
             Dennis<span className="text-blue-400">.</span>
@@ -80,13 +80,13 @@ const NavbarSection = () => {
         <NavItems items={navItems} onItemClick={handleNavClick} />
 
         {/* Button */}
-        {/* <NavbarButton
+        <NavbarButton
           href="#contact"
           variant="gradient"
-          className="relative z-20 bg-[#8FD0A8] text-[#0E1F16] hover:bg-[#A6DCBB]"
+          className="relative z-20 ml-2 bg-[#8FD0A8] text-[#0E1F16] hover:bg-[#A6DCBB] lg:ml-8"
         >
           Hire Me
-        </NavbarButton> */}
+        </NavbarButton>
       </NavBody>
 
       {/* MOBILE */}
